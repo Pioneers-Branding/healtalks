@@ -486,6 +486,10 @@ h3 {
   gap: 20px
 }
 
+.t-grid.c3 {
+  grid-template-columns: repeat(3, 1fr)
+}
+
 .t-card {
   display: flex;
   flex-direction: column;
@@ -1608,7 +1612,8 @@ h3 {
 
 /* ---------- responsive ---------- */
 @media (max-width:1180px) {
-  .t-grid {
+  .t-grid,
+  .t-grid.c3 {
     grid-template-columns: repeat(2, 1fr)
   }
 
@@ -1656,6 +1661,7 @@ h3 {
   .pg-grid.c3,
   .pg-grid.c4,
   .t-grid,
+  .t-grid.c3,
   .q-grid,
   .form,
   .opts.two,
