@@ -3539,3 +3539,60 @@ footer.site {
   color: #fff;
   background: rgba(255, 255, 255, .2)
 }
+
+/* ---------- mobile menu (scrollable list) ---------- */
+.drawer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 16px 22px calc(28px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: rgba(8, 36, 33, .96)
+}
+
+.drawer-close {
+  position: sticky;
+  top: 0;
+  flex: none;
+  align-self: flex-end;
+  margin-bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: rgba(8, 36, 33, .9);
+  z-index: 1
+}
+
+.drawer a:not(.btn) {
+  flex: none;
+  display: block;
+  padding: 13px 4px;
+  font-size: 1.22rem;
+  line-height: 1.3;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  transform: translateY(12px)
+}
+
+.drawer a:not(.btn):active {
+  color: var(--gold)
+}
+
+.drawer .btn {
+  flex: none;
+  justify-content: center;
+  margin-top: 22px;
+  padding: 15px 22px
+}
+
+@media (max-height: 640px) {
+  .drawer a:not(.btn) {
+    padding: 10px 4px;
+    font-size: 1.1rem
+  }
+}

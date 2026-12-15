@@ -30,10 +30,12 @@
     ];
     var OPTS = ['Not at all', 'Sometimes', 'Often', 'Almost always'];
     var BANDS = [
-      { max: 10, tag: 'Grounded', head: 'You seem fairly grounded right now', copy: 'You appear to be navigating day-to-day ups and downs with steady resilience. Even when life feels steady, therapy can be a supportive space for self-awareness and healthy boundaries.' },
-      { max: 22, tag: 'Moderate load', head: 'You\'ve been carrying quite a bit lately', copy: 'Your responses suggest noticeable mental fatigue, overthinking, or emotional strain over the past couple of weeks. You don\'t have to wait until breaking point to talk it through in a safe space.' },
-      { max: 36, tag: 'High load', head: 'Things feel heavy right now—you don\'t have to carry this alone', copy: 'You\'ve been experiencing sustained emotional exhaustion or low mood across daily life. Speaking with a qualified psychologist can offer steady, confidential support at your own pace.' }
+      { max: 10, tag: 'Grounded', head: 'You Seem Fairly Grounded Right Now', copy: 'You appear to be navigating day-to-day ups and downs with steady resilience. Even when life feels steady, therapy can be a supportive space for self-awareness and healthy boundaries.' },
+      { max: 22, tag: 'Moderate Load', head: 'You\'ve Been Carrying Quite a Bit Lately', copy: 'Your responses suggest noticeable mental fatigue, overthinking, or emotional strain over the past couple of weeks. You don\'t have to wait until breaking point to talk it through in a safe space.' },
+      { max: 36, tag: 'High Load', head: 'Things Feel Heavy Right Now—You Don\'t Have to Carry This Alone', copy: 'You\'ve been experiencing sustained emotional exhaustion or low mood across daily life. Speaking with a qualified psychologist can offer steady, confidential support at your own pace.' }
     ];
+    var DOMAINS = ['Mental Load & Overthinking', 'Mood, Energy & Self-Worth', 'Sleep, Body & Regulation', 'Connection & Carrying It Alone'];
+    var tier = function (n) { return n >= 6 ? ['Elevated', 'hi'] : n >= 3 ? ['Moderate', 'mid'] : ['Light', 'lo']; };
     var ans = [], i = 0;
     var sIntro = $('[data-screen=intro]', quiz), sQ = $('[data-screen=q]', quiz), sR = $('[data-screen=result]', quiz);
     var show = function (el) { [sIntro, sQ, sR].forEach(function (s) { s.hidden = s !== el; }); };
@@ -48,15 +50,23 @@
     }
     function result() {
       var score = ans.reduce(function (a, b) { return a + b; }, 0), band = BANDS.filter(function (b) { return score <= b.max; })[0], lvl = BANDS.indexOf(band);
-      $('.quiz-score', quiz).innerHTML = '<b>' + score + ' / 36</b> ' + band.tag;
+      /* four areas, three statements each, 0-9 */
+      var dom = DOMAINS.map(function (name, d) { return { name: name, score: (ans[d * 3] || 0) + (ans[d * 3 + 1] || 0) + (ans[d * 3 + 2] || 0) }; });
+      $('.quiz-score', quiz).innerHTML = '<i class="' + (lvl === 2 ? 'hot' : '') + '"></i>' + band.tag + ' • ' + score + ' / 36';
       $('.quiz-head', quiz).textContent = band.head;
       $('.quiz-copy', quiz).textContent = band.copy;
-      $('.quiz-help', quiz).hidden = lvl < 2;
-      $('.quiz-call', quiz).hidden = lvl < 1;
-      $('.quiz-team-note', quiz).textContent = lvl === 0 ? 'Optional preventative care' : '20% off your first session with code WELCOME20';
-      quiz.dataset.summary = 'My HealTalks 2-minute check-in (' + new Date().toLocaleDateString('en-IN') + ')\n' + score + ' / 36 · ' + band.tag + '\n\n' + band.head + '. ' + band.copy + '\n\nThis is a self-reflection guide, not a diagnosis. Crisis support: Tele-MANAS 14416.';
+      $('.qr-domains', quiz).innerHTML = dom.map(function (d) {
+        var t = tier(d.score);
+        return '<div class="qr-dom"><div class="qr-dom-top"><b>' + esc(d.name) + '</b><span><em class="' + t[1] + '">' + t[0] + '</em><strong>' + d.score + ' / 9</strong></span></div><div class="qr-track"><i class="' + t[1] + '" data-w="' + Math.round(d.score / 9 * 100) + '"></i></div></div>';
+      }).join('');
+      var top = dom.filter(function (d) { return d.score >= 6; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 2);
+      $('.qr-callout-text', quiz).innerHTML = top.length ? 'Where your load is heaviest right now: <strong>' + top.map(function (d) { return esc(d.name); }).join('</strong> and <strong>') + '</strong>.' : 'Your emotional load appears fairly balanced across mind, mood, body, and connection.';
+      $('.qr-cta-grounded', quiz).hidden = lvl !== 0;
+      $('.qr-cta-support', quiz).hidden = lvl === 0;
       show(sR);
+      setTimeout(function () { $$('.qr-track i', quiz).forEach(function (el) { el.style.width = el.dataset.w + '%'; }); }, 60);
     }
+    var toastT, toast = function (msg) { var t = $('.qr-toast', quiz); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 3000); };
     $('.quiz-start', quiz).onclick = function () { ans = []; i = 0; render(); show(sQ); };
     $$('.quiz-opts button', quiz).forEach(function (b, k) {
       b.onclick = function () {
@@ -66,11 +76,10 @@
     });
     $('.quiz-back', quiz).onclick = function () { if (i > 0) { i--; render(); } };
     $('.quiz-again', quiz).onclick = function () { show(sIntro); };
-    /* optional: the visitor sends the reflection to themselves, from their own app */
-    $('.quiz-wa', quiz).onclick = function () { window.open('https://wa.me/?text=' + encodeURIComponent(quiz.dataset.summary), '_blank', 'noopener'); };
-    $('.quiz-mail', quiz).onclick = function () {
-      var to = $('.quiz-email', quiz).value.trim();
-      location.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent('My HealTalks check-in reflection') + '&body=' + encodeURIComponent(quiz.dataset.summary);
+    /* WELCOME20: copy to clipboard */
+    $('.qr-code', quiz).onclick = function () {
+      var done = function () { toast('Copied code WELCOME20 (20% OFF)'); }, fail = function () { toast('Use code WELCOME20 at checkout'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('WELCOME20').then(done, fail); else fail();
     };
   })();
 
@@ -160,7 +169,7 @@
     whoBox.innerHTML = HT.therapists.map(function (t) {
       return '<button type="button" class="opt" data-who="' + t.slug + '">' + (t.photo ? '<img src="' + ROOT + t.photo + '" alt="">' : '<span class="mono">' + t.initials + '</span>') +
         '<span><b>' + esc(t.name) + '</b><small>' + esc(t.role) + '</small></span><span class="price">' + HT.inr(t.fee) + '<s style="text-decoration:none">per session</s></span></button>';
-    }).join('') + '<button type="button" class="opt" data-who="discovery"><span class="mono">?</span><span><b>Not sure who fits? Start with a 15-minute Discovery Call</b><small>Talk to our Clinical Lead or Counselling Psychologist, ask your questions and get matched.</small></span><span class="price">' + HT.inr(HT.discovery.price) + '</span></button>';
+    }).join('') + '<button type="button" class="opt" data-who="discovery"><span class="mono">?</span><span><b>Not sure who fits? Start with a 15-minute Discovery Call</b><small>Talk to our Clinical Lead or Counselling Psychologist, ask your questions and get matched.</small></span></button>';
     whoBox.addEventListener('click', function (e) { var b = e.target.closest('[data-who]'); if (!b) return; st.who = b.dataset.who; if (isDisc()) st.coupon = false; draw(); });
 
     /* step 2 */
@@ -172,7 +181,7 @@
     function drawPlans() {
       var h = '';
       if (isDisc()) {
-        h = '<div class="opt sel" style="cursor:default"><span class="mono">15</span><span><b>15-Minute Discovery Call</b><small>With Dr. Saachi Arora or Tanya Chadha. Standalone fee, not adjusted against future sessions.</small></span><span class="price">' + HT.inr(HT.discovery.price) + '</span></div>';
+        h = '<div class="opt sel" style="cursor:default"><span class="mono">15</span><span><b>15-Minute Discovery Call</b><small>With Dr. Saachi Arora or Tanya Chadha. Standalone fee, not adjusted against future sessions.</small></span></div>';
       } else {
         var t = HT.byslug(st.who);
         h = HT.packages.map(function (p) {
@@ -207,7 +216,7 @@
     }
     function summaryText() {
       var pr = price();
-      return 'Hi HealTalks, I would like to book:\n• ' + (isDisc() ? 'Discovery Call with the clinical team' : 'Therapist: ' + HT.byslug(st.who).name) + '\n• ' + label() + '\n• Format: ' + st.format + '\n• Preferred time: ' + nice(st.date) + ', ' + t12(st.time) + ' IST\n• Amount: ' + HT.inr(pr.total) + (st.coupon ? ' (WELCOME20 applied)' : '');
+      return 'Hi HealTalks, I would like to book:\n• ' + (isDisc() ? 'Discovery Call with the clinical team' : 'Therapist: ' + HT.byslug(st.who).name) + '\n• ' + label() + '\n• Format: ' + st.format + '\n• Preferred time: ' + nice(st.date) + ', ' + t12(st.time) + ' IST' + (isDisc() ? '' : '\n• Amount: ' + HT.inr(pr.total) + (st.coupon ? ' (WELCOME20 applied)' : ''));
     }
     function draw() {
       $$('[data-who]', whoBox).forEach(function (b) { b.classList.toggle('sel', b.dataset.who === st.who); });
@@ -227,7 +236,7 @@
       $('#sFormat').textContent = st.who ? st.format : '—';
       $('#sSlot').textContent = st.date && st.time ? nice(st.date) + ', ' + t12(st.time) : '—';
       $('#sOff').textContent = pr && pr.off ? '−' + pr.off + '%' + (st.coupon ? ' (WELCOME20)' : '') : '—';
-      $('#sTotal').textContent = pr ? HT.inr(pr.total) : '—';
+      $('#sTotal').textContent = isDisc() ? 'Shared on confirmation' : pr ? HT.inr(pr.total) : '—';
       $('#sNote').textContent = !st.who ? 'Choose a therapist to see your fee.' : isDisc() ? 'Standalone fee, not adjusted against future sessions.' :
         plan().sessions > 1 ? 'You pick the first slot now and book the rest one at a time within ' + plan().days + ' days.' : 'One 50-minute session. No auto-renewal.';
       if (st.who && st.date && st.time) { req.href = wa(summaryText()); pay.href = HT.checkoutUrl; }
