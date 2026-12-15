@@ -3596,3 +3596,77 @@ footer.site {
     font-size: 1.1rem
   }
 }
+
+/* ---------- header: one white pill, logo sits inside it ---------- */
+.nav,
+.header.scrolled .nav {
+  height: 72px;
+  padding: 0 12px 0 26px;
+  color: var(--teal);
+  background: #fff;
+  border-color: #fff;
+  box-shadow: 0 16px 40px -20px rgba(8, 36, 33, .5);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none
+}
+
+.header.scrolled .nav {
+  height: 64px
+}
+
+.nav::before {
+  display: none
+}
+
+.nav-logo,
+.header.scrolled .nav-logo {
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none
+}
+
+.nav-logo .brand-badge img {
+  height: 50px
+}
+
+.header.scrolled .nav-logo .brand-badge img {
+  height: 44px
+}
+
+.nav-link:hover {
+  background: rgba(19, 78, 74, .09)
+}
+
+@media (max-width: 1080px) {
+  .nav,
+  .header.scrolled .nav {
+    height: 64px;
+    padding: 0 10px 0 20px
+  }
+
+  .nav-logo,
+  .header.scrolled .nav-logo {
+    height: auto;
+    padding: 0
+  }
+
+  .nav-logo .brand-badge img,
+  .header.scrolled .nav-logo .brand-badge img {
+    height: 44px
+  }
+}
+
+@media (max-width: 420px) {
+  .nav,
+  .header.scrolled .nav {
+    height: 58px;
+    padding: 0 6px 0 16px
+  }
+
+  .nav-logo .brand-badge img,
+  .header.scrolled .nav-logo .brand-badge img {
+    height: 38px
+  }
+}
