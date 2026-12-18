@@ -59,25 +59,6 @@
   color: #8ad0c5
 }
 
-.crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: .86rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, .6)
-}
-
-.crumbs a:hover {
-  color: #fff
-}
-
-.crumbs span::before {
-  content: "/";
-  margin-right: 8px;
-  opacity: .5
-}
-
 .hero-facts {
   display: flex;
   flex-wrap: wrap;

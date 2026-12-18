@@ -116,16 +116,17 @@
     <nav class="nav" aria-label="Main">
       <div class="nav-side nav-left">
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
-        <a class="nav-link" href="#">About</a>
+        <a class="nav-link" href="about.html">About</a>
         <a class="nav-link" href="#">Therapists</a>
         <a class="nav-link" href="#">Services</a>
         <a class="nav-link" href="#">What we help with</a>
       </div>
-      <a class="nav-logo" href="#" aria-label="HealTalks home"><span class="brand-badge"><img src="assets/img/healtalks-logo.png" alt="" width="1141" height="331"></span></a>
+      <a class="nav-logo" href="index.html" aria-label="HealTalks home"><span class="brand-badge"><img src="assets/img/healtalks-logo.png" alt="" width="1141" height="331"></span></a>
       <div class="nav-side nav-right">
         <a class="nav-link" href="#">How it works</a>
         <a class="nav-link" href="#">Fees</a>
         <a class="nav-link" href="#">FAQs</a>
+        <a class="nav-link cur" href="contact.html" aria-current="page">Contact</a>
         <a class="btn btn-primary nav-cta magnet" href="#">Book a Session</a>
       </div>
     </nav>
@@ -133,7 +134,7 @@
 
   <div class="drawer" id="drawer" aria-hidden="true">
     <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
-    <a href="#">Home</a><a href="#">About HealTalks</a><a href="#">Our founder</a><a href="#">Our therapists</a><a href="#">Therapy services</a><a href="#">What we help with</a><a href="#">How online therapy works</a><a href="#">Fees and policies</a><a href="#">Your first session</a><a href="#">FAQs</a><a href="#">Privacy and confidentiality</a><a href="#">Join as a therapist</a><a href="#">Resources</a><a href="#">Contact and crisis help</a>
+    <a href="index.html">Home</a><a href="about.html">About HealTalks</a><a href="#">Our founder</a><a href="#">Our therapists</a><a href="#">Therapy services</a><a href="#">What we help with</a><a href="#">How online therapy works</a><a href="#">Fees and policies</a><a href="#">Your first session</a><a href="#">FAQs</a><a href="#">Privacy and confidentiality</a><a href="#">Join as a therapist</a><a href="#">Resources</a><a href="contact.html">Contact and crisis help</a>
     <a class="btn btn-primary" href="#">Book a Session</a>
   </div>
 
@@ -141,7 +142,6 @@
     <section class="page-hero has-art">
       <div class="wrap">
         <div class="hero-copy">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="#">Home</a><span>Contact and crisis help</span></nav>
         <span class="eyebrow">Contact and crisis help</span>
         <h1>We are here, and <em>we are listening</em></h1>
         <p class="lead">Reach the HealTalks team for bookings, questions and partnerships. If you are in crisis, please use the helplines below right away.</p>
@@ -173,13 +173,15 @@
               <a class="btn btn-ghost" href="https://www.facebook.com/healtalks/" aria-label="Facebook"><svg class="ic"><use href="#i-fb" /></svg> Facebook</a>
             </div>
           </div>
-          <form class="form reveal" id="contactForm" style="grid-template-columns:1fr">
-            <div><span class="eyebrow">Send a message</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-top:10px">How can we help?</h2></div>
-            <div class="field"><label for="cName">Your name</label><input id="cName" name="name" data-label="Name" required autocomplete="name"></div>
-            <div class="field"><label for="cTopic">I'm writing about</label><select id="cTopic" name="topic" data-label="Topic"><option>Starting therapy</option><option>An existing booking</option><option>Support groups</option><option>Clinical training &amp; mentorship</option><option>Corporate wellbeing</option><option>Something else</option></select></div>
-            <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" data-label="Message" required></textarea><span class="hint">Please don't share urgent or crisis details here. Use the helplines above.</span></div>
-            <div class="cta-row"><button class="btn btn-primary" type="submit" name="via" value="whatsapp"><svg class="ic" aria-hidden="true"><use href="#i-chat" /></svg> Send on WhatsApp</button><button class="btn btn-ghost" type="submit" name="via" value="email">Send by email</button></div>
-            <p class="msg" id="contactMsg" hidden aria-live="polite"></p>
+          <form class="form reveal" id="contactForm">
+            <div class="full"><span class="eyebrow">Send a message</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-top:10px">How can we help?</h2></div>
+            <div class="field full"><label for="cName">Your name</label><input id="cName" name="name" data-label="Name" required autocomplete="name"></div>
+            <div class="field"><label for="cPhone">Phone number</label><input id="cPhone" type="tel" name="phone" data-label="Phone" required autocomplete="tel" placeholder="+91 98765 43210"></div>
+            <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" name="email" data-label="Email" required autocomplete="email" placeholder="you@example.com"></div>
+            <div class="field full"><label for="cTopic">I'm writing about</label><select id="cTopic" name="topic" data-label="Topic"><option>Starting therapy</option><option>An existing booking</option><option>Support groups</option><option>Clinical training &amp; mentorship</option><option>Corporate wellbeing</option><option>Something else</option></select></div>
+            <div class="field full"><label for="cMsg">Message</label><textarea id="cMsg" name="message" data-label="Message" required></textarea><span class="hint">Please don't share urgent or crisis details here. Use the helplines above.</span></div>
+            <div class="cta-row full"><button class="btn btn-primary" type="submit">Submit now <svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></button></div>
+            <p class="msg full" id="contactMsg" hidden aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -212,7 +214,7 @@
       <div class="foot five">
         <div>
           <div class="brand-foot"><img src="assets/img/healtalks-logo.png" alt="HealTalks — where healing begins with feeling heard" loading="lazy" width="668" height="195"></div>
-          <p>Warm, ethical, psychology-led care across India. 100% online, confidential and stigma-free.</p>
+          <p>Warm, ethical, psychologist-led care across India. 100% online, confidential and stigma-free.</p>
           <p style="margin-top:14px;font-size:.92rem">Operated by Healtalks Psychological Services LLP &middot; India &middot; 100% Online Remote Care &amp; Training</p>
           <p style="margin-top:10px"><a href="mailto:info@healtalks.com">info@healtalks.com</a></p>
           <div class="social">
@@ -235,7 +237,7 @@
         <div>
           <h4>HealTalks</h4>
           <ul>
-            <li><a href="#">About HealTalks</a></li>
+            <li><a href="about.html">About HealTalks</a></li>
             <li><a href="#">Our founder</a></li>
             <li><a href="#">Fees and policies</a></li>
             <li><a href="#">FAQs</a></li>
@@ -246,7 +248,7 @@
         <div>
           <h4>Help &amp; safety</h4>
           <ul>
-            <li><a href="#">Contact and crisis help</a></li>
+            <li><a href="contact.html">Contact and crisis help</a></li>
             <li><a href="#">Privacy and confidentiality</a></li>
             <li><a href="https://wa.me/919619407870?text=Hi%20HealTalks%2C%20I%20would%20like%20to%20book%20a%20therapy%20session.">WhatsApp support</a></li>
             <li><a href="tel:14416">Tele-MANAS: 14416</a></li>
