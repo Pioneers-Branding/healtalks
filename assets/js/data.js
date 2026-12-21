@@ -27,22 +27,22 @@ window.HT = {
     {
       slug: 'saachi-arora', name: 'Dr. Saachi Arora', short: 'Dr. Saachi', initials: 'SA',
       role: 'RCI-Registered Clinical Psychologist · Founder & Clinical Lead',
-      photo: 'assets/team/saachi-arora.webp', fee: 2999, discovery: true
+      photo: 'assets/team/saachi-arora1.webp', fee: 2999, discovery: true
     },
     {
       slug: 'tanya-chadha', name: 'Tanya Chadha', short: 'Tanya', initials: 'TC',
       role: 'Counselling Psychologist',
-      photo: 'assets/team/tanya-chadha.webp', fee: 1499, discovery: true
+      photo: 'assets/team/tanya-chadha1.webp', fee: 1499, discovery: true
     },
     {
       slug: 'pavitra-somaiya', name: 'Pavitra Somaiya', short: 'Pavitra', initials: 'PS',
       role: 'Psychologist · Expressive Art Therapist',
-      photo: 'assets/team/pavitra-somaiya.webp', fee: 1999, discovery: false
+      photo: 'assets/team/pavitra-somaiya1.webp', fee: 1999, discovery: false
     },
     {
       slug: 'gaurav-ramani', name: 'Gr. Gaurav Ramani', short: 'Gaurav', initials: 'GR',
       role: 'Counselling Psychologist · Facilitator',
-      photo: '', fee: 2499, discovery: false
+      photo: 'assets/team/gaurav-ramani1.webp', fee: 2499, discovery: false
     }
   ]
 };
