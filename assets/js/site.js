@@ -123,13 +123,25 @@
     addEventListener('scroll', function () { if (!svcTick) { svcTick = true; requestAnimationFrame(svcScroll); } }, { passive: true });
   }
 
-  /* ---- listen previews ---- */
-  $$('.audio').forEach(function (card) {
-    var v;
-    function start() { if (reduce) return; if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = card.dataset.v; card.insertBefore(v, card.firstChild); } v.play().then(function () { card.classList.add('playing'); }).catch(function () { }); }
-    function stop() { if (v) v.pause(); card.classList.remove('playing'); }
-    card.addEventListener('pointerenter', start); card.addEventListener('pointerleave', stop);
-    card.addEventListener('focus', start); card.addEventListener('blur', stop);
+  /* ---- guided audio practices ---- */
+  var fmt = function (s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+  var audioCards = $$('.audio[data-src]');
+  audioCards.forEach(function (card) {
+    var a = new Audio(), dur = $('.dur', card), bar = $('.prog i', card), title = $('.audio-body b', card).textContent;
+    a.preload = 'metadata'; a.src = card.dataset.src; card._a = a;
+    // show the real length of the finished MP3
+    a.addEventListener('loadedmetadata', function () { if (isFinite(a.duration) && dur) dur.textContent = fmt(a.duration); });
+    a.addEventListener('timeupdate', function () { if (bar && a.duration) bar.style.transform = 'scaleX(' + (a.currentTime / a.duration) + ')'; });
+    function set(on) { card.classList.toggle('playing', on); card.setAttribute('aria-pressed', on); card.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + title); }
+    a.addEventListener('play', function () { card.classList.add('started'); set(true); });
+    a.addEventListener('pause', function () { set(false); });
+    a.addEventListener('ended', function () { set(false); card.classList.remove('started'); a.currentTime = 0; if (bar) bar.style.transform = 'scaleX(0)'; });
+    function toggle() {
+      if (a.paused) { audioCards.forEach(function (c) { if (c !== card && c._a) c._a.pause(); }); a.play().catch(function () { }); }
+      else a.pause();
+    }
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   });
 
   /* ---- closing banner video ---- */

@@ -2114,8 +2114,16 @@ main>.bigtext {
   box-shadow: var(--shadow)
 }
 
-.audio img,
-.audio video {
+.audio[role="button"] {
+  cursor: pointer
+}
+
+.audio:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px
+}
+
+.audio img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2125,14 +2133,62 @@ main>.bigtext {
   transition: transform 1.2s var(--ease)
 }
 
-.audio video {
-  z-index: -2;
-  opacity: 0;
-  transition: opacity .6s
+.audio .i-pause,
+.audio.playing .i-play {
+  display: none
 }
 
-.audio.playing video {
+.audio.playing .i-pause {
+  display: block;
+  margin-left: 0
+}
+
+.audio.playing .play {
+  background: var(--orange)
+}
+
+.prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, .18);
+  opacity: 0;
+  transition: opacity .3s
+}
+
+.prog i {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s linear
+}
+
+.audio.playing .prog,
+.audio.started .prog {
   opacity: 1
+}
+
+.listen-note {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--orange);
+  border-radius: 0 var(--r-md, 12px) var(--r-md, 12px) 0;
+  background: rgba(200, 100, 70, .07);
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.6;
+  max-width: 900px
+}
+
+.listen-note a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px
 }
 
 .audio::after {
@@ -2266,11 +2322,29 @@ main>.bigtext {
     flex: 2.8
   }
 
-  .audio-body b,
   .audio-body small {
     white-space: nowrap
   }
 
+  .audio-body b {
+    line-height: 1.2;
+    margin-bottom: 4px
+  }
+
+  .listen-grid:not(:hover):has(.playing) .audio:first-child:not(.playing) {
+    flex: 1
+  }
+
+  .listen-grid:not(:hover) .audio.playing {
+    flex: 2.8
+  }
+
+  .listen-grid:not(:hover):has(.playing) .audio:first-child:not(.playing) .audio-body p {
+    max-height: 0;
+    opacity: 0
+  }
+
+  .listen-grid:not(:hover) .audio.playing .audio-body p,
   .audio:hover .audio-body p,
   .listen-grid:not(:hover) .audio:first-child .audio-body p {
     max-height: 80px;
