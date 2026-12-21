@@ -61,8 +61,6 @@
       }).join('');
       var top = dom.filter(function (d) { return d.score >= 6; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 2);
       $('.qr-callout-text', quiz).innerHTML = top.length ? 'Where your load is heaviest right now: <strong>' + top.map(function (d) { return esc(d.name); }).join('</strong> and <strong>') + '</strong>.' : 'Your emotional load appears fairly balanced across mind, mood, body, and connection.';
-      $('.qr-cta-grounded', quiz).hidden = lvl !== 0;
-      $('.qr-cta-support', quiz).hidden = lvl === 0;
       show(sR);
       setTimeout(function () { $$('.qr-track i', quiz).forEach(function (el) { el.style.width = el.dataset.w + '%'; }); }, 60);
     }

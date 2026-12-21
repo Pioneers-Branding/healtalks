@@ -2340,6 +2340,22 @@ h3 {
   text-align: center
 }
 
+.qr-cta .btn {
+  white-space: normal;
+  line-height: 1.35
+}
+
+.quiz-result .qr-ask {
+  margin-top: 22px
+}
+
+.qr-ready {
+  margin-top: 18px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--teal)
+}
+
 .btn-teal {
   color: #fff;
   background: var(--teal)
