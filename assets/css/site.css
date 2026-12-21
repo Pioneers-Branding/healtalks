@@ -1322,7 +1322,8 @@ main>.bigtext {
   white-space: nowrap;
   font-family: var(--serif);
   font-size: clamp(3.4rem, 10vw, 9.4rem);
-  line-height: 1.1;
+  line-height: 1.25;
+  padding-bottom: .08em;
   color: var(--teal)
 }
 
@@ -1461,8 +1462,7 @@ main>.bigtext {
 }
 
 .svc-row.on h3 {
-  color: var(--text);
-  transform: translateX(10px)
+  color: var(--text)
 }
 
 .svc-row.on .more {
@@ -1820,6 +1820,65 @@ main>.bigtext {
   font-weight: 700;
   color: var(--teal);
   background: var(--teal-soft)
+}
+
+/* ---------- concerns we support (home) ---------- */
+.concerns {
+  display: grid;
+  gap: 14px;
+  margin-top: 48px
+}
+
+.concerns-lead {
+  color: var(--muted);
+  max-width: 60ch
+}
+
+.concern-tags {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px
+}
+
+.concern-tags li {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--teal);
+  background: var(--teal-soft)
+}
+
+.concerns-note {
+  color: var(--muted);
+  font-size: .95rem
+}
+
+.concerns-note a {
+  color: var(--orange);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px
+}
+
+@media (max-width: 640px) {
+  .concern-tags {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .concern-tags li {
+    display: flex;
+    align-items: center;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: .82rem
+  }
 }
 
 /* ---------- why ---------- */
