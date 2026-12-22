@@ -22,7 +22,7 @@
       ['Mood, energy & self-worth', 'I am having trouble finding joy or interest in things I normally enjoy.'],
       ['Mood, energy & self-worth', 'I feel unusually hard on myself, guilty, or like I am not doing enough.'],
       ['Sleep, body & regulation', 'I am having trouble falling asleep, staying asleep, or waking up feeling rested.'],
-      ['Sleep, body & regulation', 'I notice physical tension in my body—like tightness, fatigue, or restlessness—from stress.'],
+      ['Sleep, body & regulation', 'I notice physical tension in my body, like tightness, fatigue, or restlessness, from stress.'],
       ['Sleep, body & regulation', 'I am having trouble staying patient and find myself getting easily irritated or reactive.'],
       ['Connection & carrying it alone', 'I am having trouble keeping up with friends or social plans because interacting feels exhausting.'],
       ['Connection & carrying it alone', 'I feel lonely or misunderstood, even when I am around people who care about me.'],
@@ -32,7 +32,7 @@
     var BANDS = [
       { max: 10, tag: 'Grounded', head: 'You Seem Fairly Grounded Right Now', copy: 'You appear to be navigating day-to-day ups and downs with steady resilience. Even when life feels steady, therapy can be a supportive space for self-awareness and healthy boundaries.' },
       { max: 22, tag: 'Moderate Load', head: 'You\'ve Been Carrying Quite a Bit Lately', copy: 'Your responses suggest noticeable mental fatigue, overthinking, or emotional strain over the past couple of weeks. You don\'t have to wait until breaking point to talk it through in a safe space.' },
-      { max: 36, tag: 'High Load', head: 'Things Feel Heavy Right Now—You Don\'t Have to Carry This Alone', copy: 'You\'ve been experiencing sustained emotional exhaustion or low mood across daily life. Speaking with a qualified psychologist can offer steady, confidential support at your own pace.' }
+      { max: 36, tag: 'High Load', head: 'Things Feel Heavy Right Now. You Don\'t Have to Carry This Alone', copy: 'You\'ve been experiencing sustained emotional exhaustion or low mood across daily life. Speaking with a qualified psychologist can offer steady, confidential support at your own pace.' }
     ];
     var DOMAINS = ['Mental Load & Overthinking', 'Mood, Energy & Self-Worth', 'Sleep, Body & Regulation', 'Connection & Carrying It Alone'];
     var tier = function (n) { return n >= 6 ? ['Elevated', 'hi'] : n >= 3 ? ['Moderate', 'mid'] : ['Light', 'lo']; };
