@@ -279,6 +279,33 @@
     }
   });
 
+  /* HR / corporate inquiry (Services page) → CRM webhook when configured, WhatsApp otherwise */
+  var hr = $('#hrForm');
+  /* "Book a 15-Minute HR Discovery Call" buttons: jump to the form with that option chosen */
+  $$('[data-hr-call]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var need = $('#hNeed'); if (need) need.value = '15-minute HR Discovery Call';
+      setTimeout(function () { var n = $('#hName'); if (n) n.focus({ preventScroll: true }); }, 600);
+    });
+  });
+  if (hr) hr.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var rows = fields(hr), msg = $('#hrMsg'), btn = $('button[type=submit]', hr), text = 'Corporate wellbeing inquiry\n\n' + asText(rows);
+    msg.hidden = false; msg.className = 'msg';
+    if (HT.crmEndpoint) {
+      btn.disabled = true; msg.textContent = 'Sending your inquiry…';
+      var body = { source: 'healtalks.com/services#hr-inquiry', submittedAt: new Date().toISOString() };
+      rows.forEach(function (r) { body[r[0]] = r[1]; });
+      fetch(HT.crmEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); hr.reset(); msg.textContent = 'Thank you. Our corporate wellbeing team will get back to you within two working days.'; })
+        .catch(function () { msg.className = 'msg err'; msg.innerHTML = 'We couldn\'t send that just now. Please <a class="textlink" target="_blank" rel="noopener" href="' + wa(text) + '">send it on WhatsApp</a> instead.'; })
+        .then(function () { btn.disabled = false; });
+    } else {
+      window.open(wa(text), '_blank', 'noopener');
+      msg.textContent = 'WhatsApp has opened with your inquiry filled in. Press send there to reach our corporate wellbeing team.';
+    }
+  });
+
   /* Contact → the visitor's own WhatsApp or email app */
   var contact = $('#contactForm');
   if (contact) contact.addEventListener('submit', function (e) {

@@ -2681,3 +2681,57 @@ h3 {
     justify-content: center
   }
 }
+
+/* photo banner at the top of a card (What we help with) */
+.card-photo {
+  display: block;
+  width: calc(100% + 56px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: -28px -28px 0;
+  object-fit: cover;
+  border-radius: var(--r-lg) var(--r-lg) 0 0
+}
+
+.card-photo + .ico {
+  position: relative;
+  margin-top: -40px;
+  margin-left: 2px;
+  border: 4px solid var(--paper);
+  box-sizing: content-box
+}
+
+/* small photo in place of the icon (Services: therapy formats) */
+.card-thumb {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 10px 22px -14px rgba(19, 78, 74, .6)
+}
+
+/* photo on the left, text on the right */
+.card[data-side] {
+  grid-template-columns: auto 1fr;
+  column-gap: 22px;
+  align-items: start
+}
+
+.card[data-side] > div {
+  display: grid;
+  gap: 8px
+}
+
+@media (max-width: 480px) {
+  .card[data-side] {
+    column-gap: 16px;
+    padding: 20px
+  }
+
+  .card[data-side] .card-thumb {
+    width: 84px;
+    height: 84px;
+    border-radius: 16px
+  }
+}
