@@ -2735,3 +2735,29 @@ h3 {
     border-radius: 16px
   }
 }
+
+/* partner logos on the founder page (shown only when the file exists) */
+.collab-logo {
+  height: 44px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 4px
+}
+
+/* offer strip: button + packages note */
+.offer-act{display:grid;justify-items:center;gap:8px;text-align:center}
+.offer-act small{font-size:.9rem;color:#3d5a57}
+.offer-act small b{font:800 .9rem var(--sans);line-height:inherit;color:var(--orange-deep)}
+@media (max-width:560px){.offer-act{width:100%}.offer-act .btn{width:100%;justify-content:center;white-space:normal;text-align:center;padding-inline:18px}}
+
+/* compact therapist filters on mobile */
+@media (max-width:760px){
+  .filters{grid-template-columns:1fr 1fr;gap:8px;padding:12px;margin-bottom:18px;border-radius:20px}
+  .filters .field{gap:0}
+  .filters .field label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .filters .field:first-child{grid-column:1/-1}
+  .filters .field select{padding:10px 12px;font-size:.9rem;border-radius:12px}
+  .filters .f-reset{grid-column:1/-1;justify-self:end;padding:2px 6px;min-height:0;border:0;background:none;box-shadow:none;font-size:.82rem;text-decoration:underline}
+}
