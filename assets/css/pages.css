@@ -2723,16 +2723,22 @@ h3 {
   gap: 8px
 }
 
-@media (max-width: 480px) {
+/* phones: photo becomes a full-width banner above the text */
+@media (max-width: 600px) {
   .card[data-side] {
-    column-gap: 16px;
-    padding: 20px
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    padding: 16px 16px 22px
   }
 
   .card[data-side] .card-thumb {
-    width: 84px;
-    height: 84px;
+    width: 100%;
+    height: 190px;
     border-radius: 16px
+  }
+
+  .card[data-side] > div {
+    padding: 0 6px
   }
 }
 
@@ -2761,3 +2767,33 @@ h3 {
   .filters .field select{padding:10px 12px;font-size:.9rem;border-radius:12px}
   .filters .f-reset{grid-column:1/-1;justify-self:end;padding:2px 6px;min-height:0;border:0;background:none;box-shadow:none;font-size:.82rem;text-decoration:underline}
 }
+
+/* ---------- packages: centred cards (Fees page, per reference design) ---------- */
+.pkg{justify-items:center;text-align:center;gap:12px;padding:40px 28px 30px;background:#fffdfa;border:1px solid rgba(200,100,70,.22);box-shadow:0 24px 50px -36px rgba(19,78,74,.45);overflow:visible}
+.pkg .ribbon{justify-self:center;color:var(--orange-deep);background:#fbe3d9;letter-spacing:.1em}
+.pkg h3{font-size:1.7rem;line-height:1.15}
+.pkg .sub{font-weight:700;font-size:.95rem}
+.pkg p{font-size:.97rem}
+.pkg.pop{background:linear-gradient(165deg,#1d4a3a,#0f3326);border:1.5px solid #d9b45a;box-shadow:0 30px 60px -30px rgba(15,51,38,.75)}
+.pkg.pop .ribbon{background:#f3dc9b;color:#5a3e0c}
+.pkg.pop .sub{color:#f0c96a}
+.pkg-flag{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:6px 16px;border-radius:999px;font:800 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(180deg,#f5d77f,#e0b44f);color:#4a320a;box-shadow:0 8px 18px -8px rgba(150,100,20,.6)}
+.pkg-flag.light{background:#fff;color:var(--orange-deep);border:1px solid rgba(200,100,70,.35);box-shadow:none}
+.pkg-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:280px;padding:12px 20px;border-radius:999px;font-weight:800;font-size:.95rem;color:var(--teal-deep);border:1.5px solid var(--teal-deep);background:transparent;transition:background .25s,color .25s}
+.pkg-btn:hover{background:var(--teal-deep);color:#fff}
+.pkg-btn.solid{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 14px 28px -14px rgba(200,90,60,.8)}
+.pkg-btn.solid:hover{background:var(--orange-deep);border-color:var(--orange-deep)}
+.pkg-btn .ic{width:16px;height:16px}
+.pkg{grid-template-rows:auto auto auto 1fr auto}
+.pkg p{align-self:start}
+@media (max-width:760px){.pkg.pop,.pkg:has(.pkg-flag){margin-top:14px}}
+
+/* Services: therapy formats swipe left-to-right on phones instead of stacking */
+@media (max-width:600px){
+  .pg-grid.formats{display:flex;grid-template-columns:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:calc(var(--gutter,20px) * -1);padding:4px var(--gutter,20px) 18px;scroll-padding-inline:var(--gutter,20px);scrollbar-width:none}
+  .pg-grid.formats::-webkit-scrollbar{display:none}
+  .pg-grid.formats > .card{flex:0 0 82%;scroll-snap-align:start}
+  .formats-hint{display:block}
+}
+.formats-hint{display:none;margin-top:4px;text-align:center;font-size:.85rem;color:var(--muted)}
+@media (max-width:600px){.formats-hint{display:block}}

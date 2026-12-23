@@ -288,13 +288,15 @@
       setTimeout(function () { var n = $('#hName'); if (n) n.focus({ preventScroll: true }); }, 600);
     });
   });
+  /* arriving from "Book a 15-Minute HR Discovery Call" on another page (corporate-inquiry.html#call) */
+  if (hr && location.hash === '#call') { var nd = $('#hNeed'); if (nd) nd.value = '15-minute HR Discovery Call'; }
   if (hr) hr.addEventListener('submit', function (e) {
     e.preventDefault();
     var rows = fields(hr), msg = $('#hrMsg'), btn = $('button[type=submit]', hr), text = 'Corporate wellbeing inquiry\n\n' + asText(rows);
     msg.hidden = false; msg.className = 'msg';
     if (HT.crmEndpoint) {
       btn.disabled = true; msg.textContent = 'Sending your inquiry…';
-      var body = { source: 'healtalks.com/services#hr-inquiry', submittedAt: new Date().toISOString() };
+      var body = { source: 'healtalks.com/corporate-inquiry', submittedAt: new Date().toISOString() };
       rows.forEach(function (r) { body[r[0]] = r[1]; });
       fetch(HT.crmEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); hr.reset(); msg.textContent = 'Thank you. Our corporate wellbeing team will get back to you within two working days.'; })

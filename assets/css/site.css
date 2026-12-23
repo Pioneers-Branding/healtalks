@@ -4095,3 +4095,13 @@ footer.site {
     padding: 12px 18px
   }
 }
+
+@media (min-width:561px){.offer-body .nw{white-space:nowrap}}
+
+/* aqua green button (hero wellbeing check-in) */
+.btn-aqua{background:linear-gradient(135deg,#5fc9b8,#3aa99a);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 14px 30px -14px rgba(58,169,154,.7)}
+.btn-aqua:hover{background:linear-gradient(135deg,#6fd6c5,#46b6a6);color:#fff}
+
+.final-or.or-inline{width:auto;align-self:center}
+.final-or.or-inline::before,.final-or.or-inline::after{display:none}
+@media (max-width:560px){.final-or.or-inline{width:100%;justify-content:center}}
