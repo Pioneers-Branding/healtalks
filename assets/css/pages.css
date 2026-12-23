@@ -2797,3 +2797,15 @@ h3 {
 }
 .formats-hint{display:none;margin-top:4px;text-align:center;font-size:.85rem;color:var(--muted)}
 @media (max-width:600px){.formats-hint{display:block}}
+
+/* stacked layouts: show the photo above the text (Services: groups, corporate) */
+@media (max-width:1080px){.split.media-first > :last-child{order:-1}}
+
+/* Homepage team: swipe left-to-right on phones */
+@media (max-width:760px){
+  .t-grid.t-slide{display:flex;grid-template-columns:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:-20px;padding:4px 20px 18px;scroll-padding-inline:20px;scrollbar-width:none}
+  .t-grid.t-slide::-webkit-scrollbar{display:none}
+  .t-grid.t-slide > .t-card{flex:0 0 80%;scroll-snap-align:start}
+  .t-slide-hint{display:block!important}
+}
+.t-slide-hint{display:none;margin-top:4px;text-align:center;font-size:.85rem;color:var(--muted)}

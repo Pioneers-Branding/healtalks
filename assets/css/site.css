@@ -4105,3 +4105,19 @@ footer.site {
 .final-or.or-inline{width:auto;align-self:center}
 .final-or.or-inline::before,.final-or.or-inline::after{display:none}
 @media (max-width:560px){.final-or.or-inline{width:100%;justify-content:center}}
+
+/* closing CTA button: more compact, per reference */
+.offer-cta{width:min(100%,520px);gap:18px;padding:28px 22px 20px 30px;border-radius:18px}
+.offer-cta::after{inset:7px;border-radius:13px}
+.offer-body b{font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.2}
+.offer-arrow{width:48px;height:48px;box-shadow:0 0 0 5px rgba(255,255,255,.18)}
+.offer-arrow .ic{width:22px;height:22px}
+.offer-ribbon{top:-14px;padding:6px 20px;font-size:.74rem}
+@media (max-width:560px){
+  .offer-cta{flex-direction:row;align-items:center;padding:30px 16px 18px 20px;gap:12px}
+  .offer-body{padding-right:0}
+  .offer-body b{font-size:1.08rem}
+  .offer-arrow{align-self:center;margin-top:0;width:42px;height:42px}
+  .offer-arrow .ic{width:20px;height:20px}
+}
+@media (max-width:560px){.offer-cta{padding-top:34px}}

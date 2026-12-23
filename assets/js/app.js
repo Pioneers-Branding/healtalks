@@ -95,7 +95,7 @@
           (!ff.value || +c.dataset.fee <= +ff.value);
         c.hidden = !ok; if (ok) n++;
       });
-      count.textContent = n === cards.length ? 'Showing all ' + n + ' therapists' : 'Showing ' + n + ' of ' + cards.length + ' therapists';
+      count.textContent = n === cards.length ? 'Choose your Therapist & Book a Session' : 'Showing ' + n + ' of ' + cards.length + ' therapists';
       empty.hidden = n > 0;
     }
     [fc, fl, ff].forEach(function (s) { s.addEventListener('change', apply); });
