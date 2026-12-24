@@ -120,6 +120,15 @@
       rows.forEach(function (r, i) { var b = r.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - focal); if (d < bd) { bd = d; best = i; } });
       setSvc(best);
     };
+    /* tablets/phones: first tap opens a row, a tap on an open row follows its link */
+    rows.forEach(function (r) {
+      r.addEventListener('click', function (e) {
+        if (svcWide.matches || r.classList.contains('open')) return;
+        e.preventDefault();
+        rows.forEach(function (o) { o.classList.remove('open'); o.setAttribute('aria-expanded', 'false'); });
+        r.classList.add('open'); r.setAttribute('aria-expanded', 'true');
+      });
+    });
     addEventListener('scroll', function () { if (!svcTick) { svcTick = true; requestAnimationFrame(svcScroll); } }, { passive: true });
   }
 

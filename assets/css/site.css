@@ -4121,3 +4121,29 @@ footer.site {
   .offer-arrow .ic{width:20px;height:20px}
 }
 @media (max-width:560px){.offer-cta{padding-top:34px}}
+
+/* homepage value tiles (no icons): drop the empty top space */
+.m-grid > .m-tile:not(.t-photo):not(:has(.ico)){min-height:0;padding:28px 28px 26px;justify-content:flex-start}
+
+/* homepage services: collapsed accordion on tablets/phones, tap to expand */
+.svc-cue{display:none}
+@media (max-width:1080px){
+  .svc-row .more{grid-template-rows:0fr}
+  .svc-row.open .more{grid-template-rows:1fr}
+  .svc-row h3{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;font-size:clamp(1.35rem,5.2vw,1.9rem)}
+  .svc-row h3::after{content:"+";flex:none;width:32px;height:32px;margin-top:2px;border-radius:50%;display:grid;place-items:center;font:600 1.3rem/1 var(--sans);color:var(--teal);border:1.5px solid #cfc4b5;transition:transform .35s,background .35s,color .35s}
+  .svc-row.open h3::after{content:"\2212";background:var(--orange);border-color:var(--orange);color:#fff}
+  .svc-cue{display:inline-block;margin-top:14px;font-weight:800;font-size:.92rem;color:var(--orange-deep);border-bottom:1.5px solid currentColor}
+}
+@media (max-width:1080px){.svc-list .svc-row:not(.open) .more{grid-template-rows:0fr}.svc-list .svc-row.open .more{grid-template-rows:1fr}}
+
+/* phones: nothing may be wider than the screen */
+html,body{overflow-x:clip}
+@media (max-width:600px){
+  .split > *,.split.even > *,.head.split > *,.stats > *,.pg-grid > *{min-width:0}
+  .btn{white-space:normal;text-align:center;max-width:100%}
+  .cta-row .btn{justify-content:center}
+  .stat{padding:18px 14px}
+  .stat small{letter-spacing:.06em;overflow-wrap:anywhere}
+  h1,h2,h3{overflow-wrap:break-word}
+}
